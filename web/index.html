@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('vitdating-color-scheme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch (_) {}
+  </script>
+  <title>vit-dating — VIT Pune Campus Connections</title>
+  <meta name="description" content="Editorial campus dating & connections for Vishwakarma Institute of Technology, Pune (@vit.edu). Match, scroll profiles, and message verified peers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- AUTH GATE: Only @vit.edu students can sign in or sign up -->
+  <section id="authGate" class="auth-gate" aria-label="VIT Pune Authentication">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">♥</span>
+        <div>
+          <h1 class="auth-title">vit-dating</h1>
+          <p class="auth-subtitle">Vishwakarma Institute of Technology, Pune · Exclusively for <strong>@vit.edu</strong></p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="auth-tab is-active" id="tabSignIn" role="tab" aria-selected="true" aria-controls="panelSignIn">Sign In</button>
+        <button type="button" class="auth-tab" id="tabSignUp" role="tab" aria-selected="false" aria-controls="panelSignUp">Sign Up</button>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <form id="signInForm" class="auth-form" novalidate>
+        <div id="signInBanner" class="form-banner" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="signInEmail">VIT Pune Email</label>
+          <span id="signInEmailHint" class="field-hint">Only @vit.edu email addresses are permitted</span>
+          <input
+            type="email"
+            id="signInEmail"
+            name="email"
+            autocomplete="username"
+            spellcheck="false"
+            placeholder="name.year@vit.edu"
+            required
+            pattern="^[a-zA-Z0-9._%+\-]+@vit\.edu$"
+            aria-describedby="signInEmailHint"
+            aria-invalid="false"
+            data-error="signInEmailError"
+          >
+          <div id="signInEmailError" class="error-msg">
+            <span role="img" aria-label="Error">✕</span> Please enter a valid @vit.edu email address.
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="signInPassword">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="signInPassword"
+              name="password"
+              autocomplete="current-password"
+              minlength="6"
+              placeholder="Enter your password"
+              required
+              aria-invalid="false"
+              data-error="signInPasswordError"
+            >
+            <button type="button" class="toggle-pw-btn" data-target="signInPassword" aria-label="Show password">Show</button>
+          </div>
+          <div id="signInPasswordError" class="error-msg">
+            <span role="img" aria-label="Error">✕</span> Enter your password (at least 6 characters).
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary full-width">Sign In</button>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="signUpForm" class="auth-form" hidden novalidate>
+        <div id="signUpBanner" class="form-banner" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="signUpName">Full Name</label>
+          <input
+            type="text"
+            id="signUpName"
+            name="name"
+            autocomplete="name"
+            placeholder="e.g. Riya Kulkarni"
+            minlength="2"
+            maxlength="40"
+            required
+            aria-invalid="false"
+            data-error="signUpNameError"
+          >
+          <div id="signUpNameError" class="error-msg">
+            <span role="img" aria-label="Error">✕</span> Enter your name (2–40 characters).
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="signUpEmail">VIT Pune Email</label>
+          <span id="signUpEmailHint" class="field-hint">Must end with @vit.edu (Bibwewadi / Kondhwa)</span>
+          <input
+            type="email"
+            id="signUpEmail"
+            name="email"
+            autocomplete="username"
+            spellcheck="false"
+            placeholder="riya.23@vit.edu"
+            required
+            pattern="^[a-zA-Z0-9._%+\-]+@vit\.edu$"
+            aria-describedby="signUpEmailHint"
+            aria-invalid="false"
+            data-error="signUpEmailError"
+          >
+          <div id="signUpEmailError" class="error-msg">
+            <span role="img" aria-label="Error">✕</span> Only @vit.edu email addresses can create an account.
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="signUpPassword">Create Password</label>
+          <span id="signUpPwHint" class="field-hint">Minimum 6 characters</span>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="signUpPassword"
+              name="new-password"
+              autocomplete="new-password"
+              minlength="6"
+              placeholder="Create a password"
+              required
+              aria-describedby="signUpPwHint"
+              aria-invalid="false"
+              data-error="signUpPasswordError"
+            >
+            <button type="button" class="toggle-pw-btn" data-target="signUpPassword" aria-label="Show password">Show</button>
+          </div>
+          <div id="signUpPasswordError" class="error-msg">
+            <span role="img" aria-label="Error">✕</span> Password must be at least 6 characters.
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field">
+            <label for="signUpGender">Gender</label>
+            <select id="signUpGender" class="editorial-select" required>
+              <option value="woman">Woman</option>
+              <option value="man">Man</option>
+              <option value="non_binary">Non-binary</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="signUpCampus">Campus</label>
+            <select id="signUpCampus" class="editorial-select" required>
+              <option value="bibwewadi">Bibwewadi</option>
+              <option value="kondhwa">Kondhwa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field">
+            <label for="signUpYear">Class Year</label>
+            <select id="signUpYear" class="editorial-select" required>
+              <option value="2026">2026</option>
+              <option value="2027" selected>2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="signUpBranch">Branch</label>
+            <input
+              type="text"
+              id="signUpBranch"
+              name="branch"
+              placeholder="e.g. Computer Engineering"
+              value="Computer Engineering"
+              required
+              aria-invalid="false"
+              data-error="signUpBranchError"
+            >
+            <div id="signUpBranchError" class="error-msg">
+              <span role="img" aria-label="Error">✕</span> Enter your VIT branch.
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label-text">Upload Profile Photos (optional, up to 6)</span>
+          <div class="photo-dropzone" id="signUpDropzone">
+            <input type="file" id="signUpPhotoInput" accept="image/*" multiple class="sr-only">
+            <button type="button" class="btn-outline" id="signUpUploadBtn">Choose Photos</button>
+            <span class="field-hint">or drag &amp; drop JPG/PNG/WebP</span>
+          </div>
+          <div class="photo-preview-grid" id="signUpPhotoGrid"></div>
+        </div>
+
+        <button type="submit" class="btn-primary full-width">Create @vit.edu Account</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
+    <!-- Top Editorial Navigation Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">♥</span>
+        <div class="brand-text">
+          <span class="brand-name">vit-dating</span>
+          <span class="brand-sub">VIT Pune · @vit.edu</span>
+        </div>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary views">
+        <button type="button" class="nav-tab is-active" data-view="match" aria-pressed="true">
+          <span class="nav-icon" aria-hidden="true">✦</span>
+          <span>Match</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="scroll" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">⇅</span>
+          <span>Scroll</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="messages" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">✉</span>
+          <span>Messages</span>
+          <span class="nav-badge" id="unreadBadge" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-pill" id="filterBtn" aria-label="Discovery filters" title="Discovery filters">
+          <span aria-hidden="true">⚙</span>
+          <span class="hide-sm">Filters</span>
+        </button>
+        <button type="button" class="icon-pill" id="accountBtn" aria-label="My profile and photos" title="My profile &amp; photos">
+          <span class="topbar-avatar" id="topbarAvatar">ME</span>
+          <span class="hide-sm" id="topbarUserName">Profile</span>
+        </button>
+        <button type="button" class="icon-pill" id="themeToggleBtn" aria-label="Toggle color scheme" title="Toggle light or dark theme">
+          <span class="theme-icon-light" aria-hidden="true">☀</span>
+          <span class="theme-icon-dark" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- VIEW 1: MATCH (Swipeable Card Deck) -->
+      <section id="view-match" class="view is-active" aria-label="Match discovery deck">
+        <div class="match-layout">
+          <div class="deck-header">
+            <div>
+              <h1 class="editorial-title">Campus Deck</h1>
+              <p class="editorial-subtitle" id="deckCountLabel">Verified @vit.edu profiles near Bibwewadi &amp; Kondhwa</p>
+            </div>
+            <div class="campus-pills" role="group" aria-label="Campus quick filter">
+              <button type="button" class="chip-btn is-selected" data-campus="all">All VIT</button>
+              <button type="button" class="chip-btn" data-campus="bibwewadi">Bibwewadi</button>
+              <button type="button" class="chip-btn" data-campus="kondhwa">Kondhwa</button>
+            </div>
+          </div>
+
+          <div class="deck-stage">
+            <div class="card-stack" id="cardStack" aria-live="polite">
+              <!-- Cards rendered by JS -->
+            </div>
+
+            <div class="deck-empty" id="deckEmpty" hidden>
+              <div class="empty-emblem" aria-hidden="true">✦</div>
+              <h2>You've seen everyone in this filter</h2>
+              <p>Try switching campuses, adjusting your intent filter, or resetting the demo deck.</p>
+              <div class="empty-actions">
+                <button type="button" class="btn-primary" id="resetDeckBtn">Refresh Deck</button>
+                <button type="button" class="btn-outline" id="switchToScrollBtn">Explore Scroll Feed</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="deck-controls" aria-label="Swipe actions">
+            <button type="button" class="action-circle action-rewind" id="rewindBtn" aria-label="Rewind last pass (Z)" title="Rewind (Z)">
+              <span aria-hidden="true">↺</span>
+            </button>
+            <button type="button" class="action-circle action-pass" id="passBtn" aria-label="Pass (Left arrow)" title="Pass (←)">
+              <span aria-hidden="true">✕</span>
+            </button>
+            <button type="button" class="action-circle action-super" id="superLikeBtn" aria-label="Super Like (Up arrow)" title="Super Like (↑)">
+              <span aria-hidden="true">★</span>
+            </button>
+            <button type="button" class="action-circle action-like" id="likeBtn" aria-label="Like (Right arrow)" title="Like (→)">
+              <span aria-hidden="true">♥</span>
+            </button>
+          </div>
+          <p class="keyboard-hint">Tip: Drag cards or use <kbd>←</kbd> Pass · <kbd>↑</kbd> Super Like · <kbd>→</kbd> Like · <kbd>Z</kbd> Rewind</p>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SCROLL (Vertical Scroll-Snap Feed) -->
+      <section id="view-scroll" class="view" aria-label="Scroll discovery feed" hidden>
+        <div class="scroll-layout">
+          <div class="scroll-feed-wrapper">
+            <div class="scroll-feed" id="scrollFeed" role="region" aria-label="VIT student profiles feed" tabindex="0">
+              <!-- Vertical snap cards rendered by JS -->
+            </div>
+          </div>
+
+          <aside class="scroll-rail" aria-label="Feed progress">
+            <div class="rail-header">
+              <span class="rail-label">Feed</span>
+              <span class="rail-counter" id="scrollCounter">1 / 1</span>
+            </div>
+            <nav class="rail-dots" id="scrollRailDots" aria-label="Jump to profile">
+              <!-- Synced via scrollsnapchange / IntersectionObserver -->
+            </nav>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 3: MESSAGES (Matches Rail + Live Chat) -->
+      <section id="view-messages" class="view" aria-label="Matches and messaging" hidden>
+        <div class="chat-workspace">
+          <!-- Left Sidebar: Matches & Threads -->
+          <aside class="chat-sidebar" id="chatSidebar" aria-label="Matches and conversations">
+            <div class="sidebar-section">
+              <div class="sidebar-heading">
+                <h2>New Matches</h2>
+                <span class="count-pill" id="matchesCount">0</span>
+              </div>
+              <div class="matches-rail" id="matchesRail" role="region" aria-label="Recent mutual matches" tabindex="0">
+                <!-- Horizontal scroll-snap match avatars -->
+              </div>
+            </div>
+
+            <div class="sidebar-section threads-section">
+              <div class="sidebar-heading">
+                <h2>Messages</h2>
+              </div>
+              <div class="thread-list" id="threadList" role="list">
+                <!-- Conversation list rendered by JS -->
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Pane: Active Chat Thread -->
+          <div class="chat-thread-pane" id="chatThreadPane">
+            <div class="chat-empty-state" id="chatEmptyState">
+              <div class="empty-emblem" aria-hidden="true">✉</div>
+              <h2>Start a conversation</h2>
+              <p>Select a match on the left or swipe right in the Match deck to spark a new chat.</p>
+              <button type="button" class="btn-primary" id="goMatchFromChatBtn">Back to Match Deck</button>
+            </div>
+
+            <div class="chat-active" id="chatActive" hidden>
+              <header class="chat-header">
+                <button type="button" class="icon-btn mobile-back-btn" id="chatBackBtn" aria-label="Back to conversations">←</button>
+                <button type="button" class="chat-peer-info" id="chatPeerProfileBtn" aria-label="View match profile">
+                  <div class="avatar-circle" id="chatPeerAvatar"></div>
+                  <div>
+                    <div class="chat-peer-name-row">
+                      <h2 id="chatPeerName">Name</h2>
+                      <span class="verified-badge" title="Verified @vit.edu">@vit.edu</span>
+                    </div>
+                    <p class="chat-peer-meta" id="chatPeerMeta">Campus · Branch</p>
+                  </div>
+                </button>
+                <div class="chat-header-actions">
+                  <button type="button" class="icon-pill" id="unmatchBtn" title="Unmatch">Unmatch</button>
+                </div>
+              </header>
+
+              <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Message history">
+                <!-- Messages rendered by JS -->
+              </div>
+
+              <div class="icebreakers-bar" id="icebreakersBar" aria-label="Conversation icebreakers">
+                <!-- Quick VIT-themed starter chips -->
+              </div>
+
+              <form class="chat-composer" id="chatComposer">
+                <label for="messageInput" class="sr-only">Write a message</label>
+                <input type="text" id="messageInput" placeholder="Message your VIT match…" autocomplete="off" maxlength="500">
+                <button type="submit" class="btn-primary send-btn" aria-label="Send message">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: Mutual Match Celebration -->
+  <dialog id="matchModal" class="editorial-dialog match-dialog" closedby="any" aria-labelledby="matchModalTitle">
+    <div class="dialog-inner match-modal-content">
+      <p class="champagne-kicker">✦ MUTUAL CONNECTION ✦</p>
+      <h1 id="matchModalTitle" class="editorial-title">It's a Match!</h1>
+      <p class="match-modal-sub" id="matchModalSub">You and Priya both liked each other.</p>
+      <div class="match-avatars-pair">
+        <div class="match-avatar-lg you-avatar" aria-label="Your profile">YOU</div>
+        <div class="match-heart-bridge" aria-hidden="true">♥</div>
+        <div class="match-avatar-lg" id="matchModalAvatar"></div>
+      </div>
+      <div class="shared-interests" id="matchSharedInterests"></div>
+      <div class="dialog-actions-stack">
+        <button type="button" class="btn-primary" id="matchSendMessageBtn" autofocus>Send a Message</button>
+        <button type="button" class="btn-outline" id="matchKeepSwipingBtn">Keep Exploring</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: Full Profile Inspector -->
+  <dialog id="profileModal" class="editorial-dialog profile-dialog" closedby="any" aria-labelledby="profileModalTitle">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <h1 id="profileModalTitle" class="editorial-title">Profile</h1>
+        <button type="button" class="icon-btn" id="closeProfileModalBtn" aria-label="Close profile">✕</button>
+      </header>
+      <div class="profile-modal-body" id="profileModalBody"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 3: Discovery Filters & Preferences -->
+  <dialog id="filterModal" class="editorial-dialog filter-dialog" closedby="any" aria-labelledby="filterModalTitle">
+    <form method="dialog" class="dialog-inner">
+      <header class="dialog-header">
+        <h1 id="filterModalTitle" class="editorial-title">Discovery Filters</h1>
+        <button type="submit" value="cancel" class="icon-btn" aria-label="Close filters">✕</button>
+      </header>
+
+      <div class="filter-group">
+        <label class="filter-label" for="filterIntent">Dating Intent</label>
+        <select id="filterIntent" class="editorial-select">
+          <option value="all">All intents</option>
+          <option value="long_term">Long-term</option>
+          <option value="open_to_serious">Open to serious</option>
+          <option value="casual">Casual</option>
+          <option value="new_friends">New friends</option>
+          <option value="figuring_out">Figuring it out</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="filterCampus">Campus</label>
+        <select id="filterCampus" class="editorial-select">
+          <option value="all">Bibwewadi &amp; Kondhwa</option>
+          <option value="bibwewadi">Bibwewadi Campus</option>
+          <option value="kondhwa">Kondhwa Campus</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Demo Data</span>
+        <button type="button" class="btn-outline full-width" id="resetAllDemoBtn">Reset All Swipes, Matches &amp; Chats</button>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="submit" value="apply" class="btn-primary full-width" id="applyFiltersBtn">Apply Filters</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 4: My Profile, Upload Photos & Sign Out -->
+  <dialog id="accountModal" class="editorial-dialog" closedby="any" aria-labelledby="accountModalTitle">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <h1 id="accountModalTitle" class="editorial-title">My Profile &amp; Photos</h1>
+        <button type="button" class="icon-btn" id="closeAccountModalBtn" aria-label="Close profile settings">✕</button>
+      </header>
+
+      <div class="account-summary" id="accountSummary"></div>
+
+      <div class="field">
+        <label for="accountGenderSelect">Your Gender (suggests opposite gender)</label>
+        <select id="accountGenderSelect" class="editorial-select">
+          <option value="woman">Woman</option>
+          <option value="man">Man</option>
+          <option value="non_binary">Non-binary</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="field-label-text">Your Photos (up to 6)</span>
+        <div class="photo-dropzone" id="accountDropzone">
+          <input type="file" id="accountPhotoInput" accept="image/*" multiple class="sr-only">
+          <button type="button" class="btn-outline" id="accountUploadBtn">Upload Photos</button>
+          <span class="field-hint">Click a photo to set as Primary</span>
+        </div>
+        <div class="photo-preview-grid" id="accountPhotoGrid"></div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn-outline full-width" id="signOutBtn">Sign Out</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

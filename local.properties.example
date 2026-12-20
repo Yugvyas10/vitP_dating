@@ -1,0 +1,17 @@
+# Copy these keys into your gitignored local.properties file when connecting a backend.
+# Do NOT commit real credentials or service-role keys to version control.
+# Only public client keys belong here.
+
+# Supabase Project URL (e.g., https://xxxxxxxxxxxx.supabase.co)
+SUPABASE_URL=
+
+# Supabase Publishable / Anon Key (NEVER put the service_role key in the Android app)
+SUPABASE_PUBLISHABLE_KEY=
+
+# Optional Auth Redirect Deep Link (defaults: vitdating://auth-callback)
+SUPABASE_AUTH_REDIRECT_SCHEME=vitdating
+SUPABASE_AUTH_REDIRECT_HOST=auth-callback
+
+# Optional Google Play Billing Subscription Product IDs (configured in Play Console)
+PLAY_SUB_MONTHLY_ID=
+PLAY_SUB_SEMESTER_ID=
